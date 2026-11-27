@@ -10,6 +10,7 @@ import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.*;
 
 import java.nio.FloatBuffer;
+import java.nio.LongBuffer;
 import java.util.List;
 
 import static org.lwjgl.vulkan.KHRSwapchain.VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
@@ -177,14 +178,14 @@ public final class VulkanCommandBufferRecorder {
 
                     vkCmdBindDescriptorSets(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, layout.getHandle(), VulkanMaterialLibrary.SET_INDEX, stack.longs(draw.materialSet()), null);
 
-                    // Bind the mesh's vertex buffer to binding 0 and the shared instance buffer to binding 1 of the pipeline's vertex input
+                    // Bind the mesh's vertex buffer and the shared instance buffer to their bindings of the pipeline's vertex input.
+                    // Each buffer is placed at its binding number, and the two bindings must be 0 and 1 (the call binds from 0 upwards).
 
-                    vkCmdBindVertexBuffers(
-                            commandBuffer,
-                            0,
-                            stack.longs(draw.vertexBuffer().getHandle(), group.instanceBuffer().getHandle()),
-                            stack.longs(0L, 0L)
-                    );
+                    LongBuffer vertexBuffers = stack.mallocLong(2);
+                    vertexBuffers.put(VulkanGraphicsPipeline.MESH_BINDING, draw.vertexBuffer().getHandle());
+                    vertexBuffers.put(VulkanGraphicsPipeline.INSTANCE_BINDING, group.instanceBuffer().getHandle());
+
+                    vkCmdBindVertexBuffers(commandBuffer, 0, vertexBuffers, stack.longs(0L, 0L));
 
                     // Bind the index buffer: each index is a 32-bit unsigned int, reading starts at byte 0
 

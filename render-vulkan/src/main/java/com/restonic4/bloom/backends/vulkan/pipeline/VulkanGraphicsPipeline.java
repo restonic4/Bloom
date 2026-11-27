@@ -13,6 +13,19 @@ import java.util.Objects;
 import static org.lwjgl.vulkan.VK10.*;
 
 public final class VulkanGraphicsPipeline implements Disposable {
+    /** Vertex buffer slots: the mesh's vertices (stepped per vertex) and the model matrices (stepped per instance). */
+    public static final int MESH_BINDING = 0;
+    public static final int INSTANCE_BINDING = 1;
+
+    /**
+     * Vertex input locations. They must match the {@code layout(location = N)} inputs in {@code triangle.vert}
+     * TODO: by hand for now; the shaders can use these once our own compiler can inject them.
+     * The model matrix is 4 consecutive locations, one per column, starting at {@link #INSTANCE_MODEL_LOCATION}.
+     */
+    public static final int POSITION_LOCATION = 0;
+    public static final int UV_LOCATION = 1;
+    public static final int INSTANCE_MODEL_LOCATION = 2;
+
     private final VkDevice device;
     private final VulkanPipelineLayout layout;
     private final long handle;
@@ -55,35 +68,36 @@ public final class VulkanGraphicsPipeline implements Disposable {
                 stages.get(i).set(shaderStages[i].createInfo(stack));
             }
 
-            // Vertex input: binding 0 = interleaved P+N+T+UV per vertex (only position and UV are read so far), binding 1 = one model mat4 per instance
+            // MESH_BINDING = interleaved P+N+T+UV per vertex (only position and UV are read so far)
+            // INSTANCE_BINDING = one model mat4 per instance
 
             VkVertexInputBindingDescription.Buffer bindings = VkVertexInputBindingDescription.calloc(2, stack);
             bindings.get(0)
-                    .binding(0)
+                    .binding(MESH_BINDING)
                     .stride(MeshData.FLOATS_PER_VERTEX * Float.BYTES)
                     .inputRate(VK_VERTEX_INPUT_RATE_VERTEX);
             bindings.get(1)
-                    .binding(1)
+                    .binding(INSTANCE_BINDING)
                     .stride(16 * Float.BYTES)
                     .inputRate(VK_VERTEX_INPUT_RATE_INSTANCE);
 
             VkVertexInputAttributeDescription.Buffer attributes = VkVertexInputAttributeDescription.calloc(6, stack);
             attributes.get(0)
-                    .binding(0)
-                    .location(0)
+                    .binding(MESH_BINDING)
+                    .location(POSITION_LOCATION)
                     .format(VK_FORMAT_R32G32B32_SFLOAT)
                     .offset(0);
             attributes.get(1)
-                    .binding(0)
-                    .location(1)
+                    .binding(MESH_BINDING)
+                    .location(UV_LOCATION)
                     .format(VK_FORMAT_R32G32_SFLOAT)
                     .offset(MeshData.UV_OFFSET_FLOATS * Float.BYTES);
 
             // A mat4 occupies 4 consecutive locations, one vec4 column each
             for (int column = 0; column < 4; column++) {
                 attributes.get(2 + column)
-                        .binding(1)
-                        .location(2 + column)
+                        .binding(INSTANCE_BINDING)
+                        .location(INSTANCE_MODEL_LOCATION + column)
                         .format(VK_FORMAT_R32G32B32A32_SFLOAT)
                         .offset(column * 4 * Float.BYTES);
             }
