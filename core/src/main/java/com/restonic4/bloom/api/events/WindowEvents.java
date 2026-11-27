@@ -34,6 +34,4 @@ public class WindowEvents extends WindowEventsBase {
 
     @Event
     public interface RefreshRequired { void onEvent(Window window); }
-
-
 }

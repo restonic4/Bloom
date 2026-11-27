@@ -33,21 +33,22 @@ public class Resource {
         return new String(loadBytes(path), StandardCharsets.UTF_8);
     }
 
-    // NEDS MANUAL MEMORY FREEING
+    /**
+     * Remember to manually free the memory:
+     * {@snippet lang="java" :
+     * MemoryUtil.memFree(file);
+     * }
+     */
     public static ByteBuffer loadBuffer(String path) {
         ByteBuffer buffer = MemoryUtil.memAlloc(INITIAL_BUFFER_SIZE);
 
-        try (InputStream input = open(path);
-             ReadableByteChannel channel = Channels.newChannel(input)) {
-
+        try (InputStream input = open(path); ReadableByteChannel channel = Channels.newChannel(input)) {
             while (true) {
                 if (!buffer.hasRemaining()) {
                     int oldCapacity = buffer.capacity();
-
                     if (oldCapacity > Integer.MAX_VALUE / 2) throw new RuntimeException("Resource too large: " + path);
 
                     int position = buffer.position();
-
                     buffer = MemoryUtil.memRealloc(buffer, oldCapacity * 2);
                     buffer.position(position);
                 }

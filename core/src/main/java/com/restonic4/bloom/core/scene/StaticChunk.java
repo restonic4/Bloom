@@ -15,11 +15,9 @@ public final class StaticChunk {
 
     /** Never contains an empty batch. */
     public List<DrawBatch> batches() { return set.batches(); }
-
     public int instanceCount() { return set.instanceCount(); }
 
     /** Changes whenever an instance is added to or removed from this chunk, so a backend knows its copy is out of date. */
     public long version() { return set.version(); }
-
     BatchSet set() { return set; }
 }

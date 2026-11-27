@@ -25,7 +25,7 @@ public final class DrawBatch {
     void remove(MeshInstance instance) {
         int slot = instance.slot;
         if (slot < 0 || slot >= instances.size() || instances.get(slot) != instance) {
-            throw new IllegalArgumentException("The instance is not in this scene");
+            throw new IllegalArgumentException("The instance is not in this scene or has an invalid ID");
         }
 
         MeshInstance last = instances.removeLast();
@@ -41,7 +41,5 @@ public final class DrawBatch {
 
     public MeshData mesh() { return mesh; }
     public Material material() { return material; }
-
-    /** Live view: it changes when the scene does. */
     public List<MeshInstance> instances() { return instancesView; }
 }

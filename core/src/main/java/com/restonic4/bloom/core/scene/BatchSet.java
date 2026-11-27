@@ -26,6 +26,7 @@ final class BatchSet {
         instance.owner = this;
         instanceCount++;
         version++;
+        if (this.version == Long.MAX_VALUE) throw new ArithmeticException("BatchSet version overflow!");
     }
 
     void remove(MeshInstance instance) {
@@ -43,6 +44,7 @@ final class BatchSet {
 
         instanceCount--;
         version++;
+        if (this.version == Long.MAX_VALUE) throw new ArithmeticException("BatchSet version overflow!");
     }
 
     boolean isEmpty() { return instanceCount == 0; }

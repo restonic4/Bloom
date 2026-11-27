@@ -17,9 +17,7 @@ public final class Time {
     private long deltaNanos;
     private long frameCount;
 
-    public Time() {
-        this(DEFAULT_MAX_DELTA_NANOS);
-    }
+    public Time() { this(DEFAULT_MAX_DELTA_NANOS); }
 
     public Time(long maxDeltaNanos) {
         if (maxDeltaNanos <= 0) {
@@ -45,31 +43,11 @@ public final class Time {
         frameCount++;
     }
 
-    public double delta() {
-        return deltaNanos / (double) NANOS_PER_SECOND;
-    }
-
-    public double elapsedSeconds() {
-        return elapsedNanos() / (double) NANOS_PER_SECOND;
-    }
-
-    public double elapsedMillis() {
-        return elapsedNanos() / 1_000_000.0;
-    }
-
-    public long elapsedNanos() {
-        return System.nanoTime() - startTimeNanos;
-    }
-
-    public long frameCount() {
-        return frameCount;
-    }
-
-    public long maxDeltaNanos() {
-        return maxDeltaNanos;
-    }
-
-    public double maxDeltaSeconds() {
-        return maxDeltaNanos / (double) NANOS_PER_SECOND;
-    }
+    public double delta() { return deltaNanos / (double) NANOS_PER_SECOND; }
+    public double elapsedSeconds() { return elapsedNanos() / (double) NANOS_PER_SECOND; }
+    public double elapsedMillis() { return elapsedNanos() / 1_000_000.0; }
+    public long elapsedNanos() { return System.nanoTime() - startTimeNanos; }
+    public long frameCount() { return frameCount; }
+    public long maxDeltaNanos() { return maxDeltaNanos; }
+    public double maxDeltaSeconds() { return maxDeltaNanos / (double) NANOS_PER_SECOND; }
 }

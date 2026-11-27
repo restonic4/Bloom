@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * What gets drawn. Instances are kept grouped by mesh and material, so adding and removing are constant time
- * and the renderers never have to sort anything.
+ * What gets drawn. Instances are kept grouped by mesh and material.
  * <p>
  * Dynamic instances may move every frame. Static ones are frozen when added and stored in a grid of
  * {@link StaticChunk}s, so a backend can keep each chunk's data on the GPU and only touch it when that chunk changes.
@@ -27,9 +26,7 @@ public final class Scene {
     private long version;
     private long staticVersion;
 
-    public Scene() {
-        this(DEFAULT_CHUNK_SIZE);
-    }
+    public Scene() { this(DEFAULT_CHUNK_SIZE); }
 
     /** @param chunkSize edge length of the cells static instances are grouped in, in world units */
     public Scene(float chunkSize) {
@@ -51,11 +48,13 @@ public final class Scene {
                 transform.freeze();
                 chunks.computeIfAbsent(chunkOf(transform), StaticChunk::new).set().add(instance);
                 staticVersion++;
+                if (this.version == Long.MAX_VALUE) throw new ArithmeticException("Scene static version overflow!");
             }
         }
 
         instanceCount++;
         version++;
+        if (this.version == Long.MAX_VALUE) throw new ArithmeticException("Scene version overflow!");
 
         return instance;
     }
@@ -71,11 +70,13 @@ public final class Scene {
                 chunk.set().remove(instance);
                 if (chunk.set().isEmpty()) chunks.remove(coord);
                 staticVersion++;
+                if (this.version == Long.MAX_VALUE) throw new ArithmeticException("Scene static version overflow!");
             }
         }
 
         instanceCount--;
         version++;
+        if (this.version == Long.MAX_VALUE) throw new ArithmeticException("Scene version overflow!");
     }
 
     private ChunkCoord chunkOf(Transform transform) {
@@ -98,7 +99,6 @@ public final class Scene {
     public Collection<StaticChunk> staticChunks() { return chunksView; }
 
     public int instanceCount() { return instanceCount; }
-
     public int dynamicInstanceCount() { return dynamic.instanceCount(); }
 
     public float chunkSize() { return chunkSize; }

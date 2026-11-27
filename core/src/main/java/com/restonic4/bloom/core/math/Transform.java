@@ -43,9 +43,7 @@ public class Transform {
         return this;
     }
 
-    public Transform setPosition(Vector3fc position) {
-        return setPosition(position.x(), position.y(), position.z());
-    }
+    public Transform setPosition(Vector3fc position) { return setPosition(position.x(), position.y(), position.z()); }
 
     public Transform translate(float dx, float dy, float dz) {
         requireMutable();
@@ -61,10 +59,6 @@ public class Transform {
 
     // Scale
 
-    public Transform setScale(float scale) {
-        return setScale(scale, scale, scale);
-    }
-
     public Transform setScale(float x, float y, float z) {
         requireMutable();
         if (scaleX != x || scaleY != y || scaleZ != z) {
@@ -77,21 +71,8 @@ public class Transform {
         return this;
     }
 
-    public Transform setScale(Vector3fc scale) {
-        return setScale(scale.x(), scale.y(), scale.z());
-    }
-
-    public Transform scale(float factor) {
-        requireMutable();
-        if (factor != 1.0f) {
-            scaleX *= factor;
-            scaleY *= factor;
-            scaleZ *= factor;
-            markDirty();
-        }
-
-        return this;
-    }
+    public Transform setScale(Vector3fc scale) { return setScale(scale.x(), scale.y(), scale.z()); }
+    public Transform setScale(float scale) { return setScale(scale, scale, scale); }
 
     public Transform scale(float x, float y, float z) {
         requireMutable();
@@ -104,6 +85,8 @@ public class Transform {
 
         return this;
     }
+
+    public Transform scale(float factor) { return scale(factor, factor, factor); }
 
     // Rotation
 

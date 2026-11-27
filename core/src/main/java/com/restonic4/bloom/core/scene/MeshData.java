@@ -25,11 +25,6 @@ public record MeshData(float[] vertices, float[] normals, float[] tangents, floa
         return packed;
     }
 
-    public int vertexCount() {
-        return vertices.length / 3;
-    }
-
-    public int indexCount() {
-        return indices.length;
-    }
+    public int vertexCount() { return vertices.length / 3; }
+    public int indexCount() { return indices.length; }
 }

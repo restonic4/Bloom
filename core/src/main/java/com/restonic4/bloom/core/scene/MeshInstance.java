@@ -19,16 +19,8 @@ public class MeshInstance {
         this.mobility = mobility;
     }
 
-    public MeshData getMesh() {
-        return mesh;
-    }
-    public Material getMaterial() {
-        return material;
-    }
-    public Transform getTransform() {
-        return transform;
-    }
-    public Mobility getMobility() {
-        return mobility;
-    }
+    public MeshData getMesh() { return mesh; }
+    public Material getMaterial() { return material; }
+    public Transform getTransform() { return transform; }
+    public Mobility getMobility() { return mobility; }
 }

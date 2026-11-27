@@ -6,15 +6,11 @@ import com.restonic4.bloom.core.input.Input;
 import com.restonic4.bloom.core.rendering.RenderTarget;
 
 public abstract class Window extends RenderTarget implements Disposable {
-    protected int x;
-    protected int y;
+    protected int x, y;
     protected final Input input = new Input();
-    private boolean shouldClose;
+    private boolean shouldClose = false;
 
-    protected Window(int width, int height) {
-        super(width, height);
-        this.shouldClose = false;
-    }
+    protected Window(int width, int height) { super(width, height); }
 
     public boolean shouldClose() { return shouldClose; }
     public void setShouldClose(boolean shouldClose) { this.shouldClose = shouldClose; }

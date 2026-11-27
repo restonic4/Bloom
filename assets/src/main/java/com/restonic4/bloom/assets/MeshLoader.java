@@ -18,15 +18,13 @@ public final class MeshLoader {
 
         try {
             String extension = getExtension(resourcePath);
+            if (extension == null) throw new RuntimeException("Failed to load mesh: Could not figure out the extension");
 
             AIScene scene = Assimp.aiImportFileFromMemory(data, getImportFlags(), extension);
-            if (scene == null) throw new RuntimeException( "Failed to load model: " + resourcePath + "\nAssimp: " + Assimp.aiGetErrorString() );
+            if (scene == null) throw new RuntimeException("Failed to load mesh: " + resourcePath + "\nAssimp: " + Assimp.aiGetErrorString());
 
-            try {
-                return convertScene(scene);
-            } finally {
-                Assimp.aiReleaseImport(scene);
-            }
+            try { return convertScene(scene); }
+            finally { Assimp.aiReleaseImport(scene); }
         } finally {
             MemoryUtil.memFree(data);
         }
