@@ -10,15 +10,13 @@ Thanks for helping. This page is short on purpose. If something here is unclear,
 
 ## Set up
 
-You need **JDK 25** (the `events` module builds with 17). Then:
+You need **JDK 25** (some modules build with different java versions, check each module). Then:
 
 ```
 git clone https://github.com/restonic4/Bloom.git
 cd Bloom
 ./gradlew build
 ```
-
-Fork the repository first if you don't have write access, and clone your fork instead.
 
 ## Make a change
 
@@ -28,6 +26,14 @@ Fork the repository first if you don't have write access, and clone your fork in
 2. Keep each commit to one logical change. If the message needs "and", it is probably two commits.
 3. Run `./gradlew test` and make sure it passes. There is no automatic CI: tests run on your machine, and the maintainers run them again before merging.
 4. Open a pull request against `master` and fill in the template.
+
+### Types
+- **feat**: new behaviour that users can see or use. This could be a new module, a new public method or a new option. Example: feat/audio-module.
+- **fix**: something that was wrong now works. If it had a bug report, link it. Example: fix/swapchain-resize-crash.
+- **docs**: changes to documentation only, such as the README, Javadoc, guides and templates. No code behaviour changes. Example: docs/contributing-typo.
+- **refactor**: a change to the code's structure with no change in behaviour, such as renaming, splitting a class, removing duplication, etc. If a test would have to change, it's probably not a refactor. Example: refactor/split-scene-resources.
+- **test**: adding or fixing tests only, with no change to the code under test. Example: test/deferred-disposer-ordering.
+- **chore**: upkeep that isn't code behaviour, such as dependency bumps, build scripts, .gitignore and tooling. This is the "everything else" type. Example: chore/bump-lwjgl.
 
 ## Commit messages
 
@@ -56,7 +62,7 @@ We merge with a merge commit, so your individual commits stay in the history. Pl
 - Match the style of the file you are editing.
 - Public API gets Javadoc.
 - No generated files, build output or IDE settings in a commit.
-- Never commit secrets, keys or tokens. If you did by mistake, tell us right away so it can be rotated.
+- Never commit secrets, keys or tokens. If you did by mistake, tell us right away, and rotate your tokens.
 
 ## Reporting bugs
 
@@ -64,4 +70,4 @@ Use the bug template. Include the OS, GPU and driver, Java version, which backen
 
 ## License
 
-By contributing you agree that your contribution is licensed under the project's [MIT license](LICENSE.MD).
+By contributing you agree that your contribution is licensed under the project's [license](LICENSE.MD).
