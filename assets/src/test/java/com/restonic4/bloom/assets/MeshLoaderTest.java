@@ -48,6 +48,6 @@ class MeshLoaderTest {
     @Test
     void failsOnDataThatIsNotAModel() {
         RuntimeException e = assertThrows(RuntimeException.class, () -> MeshLoader.load("not-an-image.txt"));
-        assertTrue(e.getMessage().startsWith("Failed to load model"));
+        assertTrue(e.getMessage().startsWith("Failed to load mesh"));
     }
 }
