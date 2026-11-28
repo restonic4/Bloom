@@ -1,0 +1,67 @@
+# Contributing to Bloom
+
+Thanks for helping. This page is short on purpose. If something here is unclear, that is a bug in this page: open an issue.
+
+## Before you start
+
+- **Bugs and small fixes:** open a pull request directly.
+- **New features or big changes:** open an issue first and wait for a reply, so you don't spend days on something that doesn't fit. Bloom's API is not stable yet, so some changes will be declined.
+- **Security problems:** do not open a public issue. See [SECURITY.md](SECURITY.md).
+
+## Set up
+
+You need **JDK 25** (the `events` module builds with 17). Then:
+
+```
+git clone https://github.com/restonic4/Bloom.git
+cd Bloom
+./gradlew build
+```
+
+Fork the repository first if you don't have write access, and clone your fork instead.
+
+## Make a change
+
+1. Branch from `master`. Name it `type/short-description`, in lower case with hyphens:
+   `fix/swapchain-resize-crash`, `feat/audio-module`, `docs/contributing-typo`.
+   Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
+2. Keep each commit to one logical change. If the message needs "and", it is probably two commits.
+3. Run `./gradlew test` and make sure it passes. There is no automatic CI: tests run on your machine, and the maintainers run them again before merging.
+4. Open a pull request against `master` and fill in the template.
+
+## Commit messages
+
+One line, imperative mood, no trailing period, 72 characters or fewer:
+
+```
+Fix swapchain recreation when the window is minimized
+```
+
+Add a body only when the reason is not obvious from the diff. Explain why, not what. No prefixes like `fix:` are needed; the branch name already carries the type.
+
+## Pull requests
+
+- The title follows the same rules as a commit message.
+- One pull request does one thing. Unrelated cleanups go in their own pull request.
+- Say what changed and why, and how you tested it. Screenshots help for anything visual.
+- Add or update tests when behaviour changes.
+- A new dependency needs a reason in the description: what it does, why the code can't do without it, its license. Pull requests that add dependencies without one are sent back.
+- Don't force-push after a review has started. Add commits instead; it keeps the discussion readable.
+- Every pull request needs the approval of a maintainer. An automated first pass may comment and add labels; it does not replace a human review.
+
+We merge with a merge commit, so your individual commits stay in the history. Please make them worth keeping.
+
+## Code
+
+- Match the style of the file you are editing.
+- Public API gets Javadoc.
+- No generated files, build output or IDE settings in a commit.
+- Never commit secrets, keys or tokens. If you did by mistake, tell us right away so it can be rotated.
+
+## Reporting bugs
+
+Use the bug template. Include the OS, GPU and driver, Java version, which backend (OpenGL or Vulkan), and the smallest steps that reproduce it. Vulkan validation layer output is very useful.
+
+## License
+
+By contributing you agree that your contribution is licensed under the project's [MIT license](LICENSE.MD).
