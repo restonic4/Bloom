@@ -64,6 +64,15 @@ We merge with a merge commit, so your individual commits stay in the history. Pl
 - No generated files, build output or IDE settings in a commit.
 - Never commit secrets, keys or tokens. If you did by mistake, tell us right away, and rotate your tokens.
 
+## AI assistance
+
+AI tools may be used for code and tests, with two rules.
+
+1. **Disclose it in the pull request.** Say that AI helped, how much, and what it produced (code, tests, documentation). A couple of sentences is enough. It does not need to be in every commit message.
+2. **No AI-generated assets.** Images, sounds, music, models, fonts and similar files must be made by a person, even as temporary placeholders. If you need a placeholder, draw it yourself in Paint or GIMP. It is fine if it looks bad: we prefer human-made art, because it is valuable.
+
+You are responsible for everything you submit, so read and understand AI-written code before you open the pull request.
+
 ## Reporting bugs
 
 Use the bug template. Include the OS, GPU and driver, Java version, which backend (OpenGL or Vulkan), and the smallest steps that reproduce it. Vulkan validation layer output is very useful.
