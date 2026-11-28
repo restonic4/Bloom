@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an addition or change
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that Bloom makes hard or impossible?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see? Alternatives you considered are welcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Are you willing to work on it?
+      options:
+        - label: Yes, I would open a pull request
