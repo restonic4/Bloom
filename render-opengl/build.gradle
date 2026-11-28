@@ -1,0 +1,19 @@
+plugins {
+    id 'bloom.java-library'
+    id 'bloom.publishing'
+}
+
+dependencies {
+    api project(':core')
+
+    implementation platform("org.lwjgl:lwjgl-bom:${lwjglVersion}")
+    implementation "org.lwjgl:lwjgl"
+    implementation "org.lwjgl:lwjgl-opengl"
+}
+
+mavenPublishing {
+    pom {
+        name = 'Bloom render-opengl'
+        description = 'OpenGL renderer backend for the Bloom game engine.'
+    }
+}

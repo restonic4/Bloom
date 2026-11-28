@@ -1,0 +1,33 @@
+plugins {
+    id 'bloom.java-library'
+    id 'bloom.publishing'
+    id 'bloom.lwjgl-natives'
+}
+
+dependencies {
+    api project(':core')
+
+    implementation platform("org.lwjgl:lwjgl-bom:${lwjglVersion}")
+    implementation "org.lwjgl:lwjgl"
+    implementation "org.lwjgl:lwjgl-assimp"
+    implementation "org.lwjgl:lwjgl-stb"
+
+    testRuntimeOnly lwjglNative("lwjgl")
+    testRuntimeOnly lwjglNative("lwjgl-assimp")
+    testRuntimeOnly lwjglNative("lwjgl-stb")
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test", Test) {
+    useJUnitPlatform()
+}
+
+mavenPublishing {
+    pom {
+        name = 'Bloom assets'
+        description = 'Mesh, image and texture loading for the Bloom game engine (assimp and stb).'
+    }
+}

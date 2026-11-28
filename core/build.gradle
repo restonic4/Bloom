@@ -1,0 +1,29 @@
+plugins {
+    id 'bloom.java-library'
+    id 'bloom.publishing'
+}
+
+dependencies {
+    api project(':events')
+    annotationProcessor project(':events')
+
+    api "org.joml:joml:1.10.9"
+
+    implementation platform("org.lwjgl:lwjgl-bom:${lwjglVersion}")
+    implementation "org.lwjgl:lwjgl"
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test", Test) {
+    useJUnitPlatform()
+}
+
+mavenPublishing {
+    pom {
+        name = 'Bloom core'
+        description = 'Core of the Bloom game engine: scene data, math, input, launch options and the renderer-facing API.'
+    }
+}

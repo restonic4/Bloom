@@ -1,0 +1,23 @@
+plugins {
+    id 'bloom.java-library'
+    id 'bloom.publishing'
+}
+
+group = 'com.restonic4.bloom'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-proc:none']
+}
+
+mavenPublishing {
+    pom {
+        name = 'BloomEvents'
+        description = 'Event system extracted from the Bloom game engine.'
+    }
+}
