@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      lwjgl:
+        patterns: ["org.lwjgl*"]
+    labels: ["type: chore", "area: build"]
+    commit-message:
+      prefix: ""
+  - package-ecosystem: "gradle"
+    directory: "/build-logic"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels: ["type: chore", "area: build"]
