@@ -13,8 +13,8 @@
 ## Checklist
 
 - [ ] Branch is named `type/short-description` and the title follows the commit message style
-- [ ] `./gradlew test` passes locally
-- [ ] Tests added or updated for changed behaviour
+- [ ] `./gradlew test` passes locally (leave unticked if only documentation changed)
+- [ ] Tests added or updated for changed behaviour (leave unticked if only documentation changed)
 - [ ] New dependencies, if any, are explained above (purpose, license)
 - [ ] No secrets, build output or IDE files
 - [ ] AI use is disclosed above, and there are no AI-generated assets (images, sounds, etc.)
