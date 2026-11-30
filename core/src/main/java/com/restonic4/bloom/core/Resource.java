@@ -39,7 +39,7 @@ public class Resource {
      * MemoryUtil.memFree(file);
      * }
      */
-    public static ByteBuffer loadBuffer(String path) {
+    public static ByteBuffer loadRawBuffer(String path) {
         ByteBuffer buffer = MemoryUtil.memAlloc(INITIAL_BUFFER_SIZE);
 
         try (InputStream input = open(path); ReadableByteChannel channel = Channels.newChannel(input)) {
@@ -79,6 +79,10 @@ public class Resource {
             MemoryUtil.memFree(buffer);
             throw new RuntimeException("Failed to read resource: " + path, e);
         }
+    }
+
+    public static DisposableByteBuffer loadBuffer(String path) {
+        return new DisposableByteBuffer(loadRawBuffer(path));
     }
 
     private static String normalize(String path) {
