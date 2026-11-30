@@ -8,9 +8,9 @@ def modules = [
         'events'       : 'bloom-events',
         'core'         : 'bloom-core',
         'assets'       : 'bloom-assets',
-        'window-glfw'  : 'bloom-window-glfw',
-        'render-opengl': 'bloom-render-opengl',
-        'render-vulkan': 'bloom-render-vulkan',
+        'window:glfw'  : 'bloom-window-glfw',
+        'render:opengl': 'bloom-render-opengl',
+        'render:vulkan': 'bloom-render-vulkan',
 ]
 modules.keySet().each { evaluationDependsOn(":${it}") }
 
