@@ -2,7 +2,7 @@ package com.restonic4.bloom.backends.vulkan.swapchain;
 
 import com.restonic4.bloom.backends.vulkan.device.VulkanLogicalDevice;
 import com.restonic4.bloom.backends.vulkan.device.VulkanPhysicalDevice;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 
 import static org.lwjgl.vulkan.VK10.VK_SUCCESS;
 import static org.lwjgl.vulkan.VK10.vkDeviceWaitIdle;

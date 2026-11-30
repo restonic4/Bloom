@@ -1,6 +1,6 @@
 package com.restonic4.bloom.backends.opengl.texture;
 
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.graphics.GraphicsSettings;
 import com.restonic4.bloom.core.scene.ImageData;
 import com.restonic4.bloom.core.scene.Texture;

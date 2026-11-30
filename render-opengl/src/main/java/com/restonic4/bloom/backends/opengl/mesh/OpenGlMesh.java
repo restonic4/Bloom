@@ -1,6 +1,6 @@
 package com.restonic4.bloom.backends.opengl.mesh;
 
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.scene.MeshData;
 import org.lwjgl.BufferUtils;
 

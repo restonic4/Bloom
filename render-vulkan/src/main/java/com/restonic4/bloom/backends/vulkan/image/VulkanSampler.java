@@ -1,7 +1,7 @@
 package com.restonic4.bloom.backends.vulkan.image;
 
 import com.restonic4.bloom.backends.vulkan.device.VulkanLogicalDevice;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.scene.WrapMode;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.VkDevice;

@@ -3,7 +3,7 @@ package com.restonic4.bloom.backends.opengl.rendering;
 import com.restonic4.bloom.backends.opengl.mesh.OpenGlMesh;
 import com.restonic4.bloom.backends.opengl.shader.OpenGlShaderProgram;
 import com.restonic4.bloom.backends.opengl.texture.OpenGlTexture;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.math.FrameProfiler;
 import com.restonic4.bloom.core.rendering.RenderTarget;
 import com.restonic4.bloom.core.scene.Camera;

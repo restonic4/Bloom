@@ -1,12 +1,11 @@
 package com.restonic4.bloom.assets;
 
+import com.restonic4.bloom.core.memory.DisposableByteBuffer;
 import com.restonic4.bloom.core.Resource;
 import com.restonic4.bloom.core.scene.MeshData;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.assimp.*;
-import org.lwjgl.system.MemoryUtil;
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,19 +13,19 @@ public final class MeshLoader {
     private MeshLoader() {}
 
     public static List<MeshData> load(String resourcePath) {
-        ByteBuffer data = Resource.loadBuffer(resourcePath);
+        DisposableByteBuffer data = Resource.loadBuffer(resourcePath);
 
         try {
             String extension = getExtension(resourcePath);
             if (extension == null) throw new RuntimeException("Failed to load mesh: Could not figure out the extension");
 
-            AIScene scene = Assimp.aiImportFileFromMemory(data, getImportFlags(), extension);
+            AIScene scene = Assimp.aiImportFileFromMemory(data.buffer(), getImportFlags(), extension);
             if (scene == null) throw new RuntimeException("Failed to load mesh: " + resourcePath + "\nAssimp: " + Assimp.aiGetErrorString());
 
             try { return convertScene(scene); }
             finally { Assimp.aiReleaseImport(scene); }
         } finally {
-            MemoryUtil.memFree(data);
+            data.dispose();
         }
     }
 

@@ -1,7 +1,7 @@
 package com.restonic4.bloom.backends.vulkan.device;
 
 import com.restonic4.bloom.backends.vulkan.memory.VulkanAllocator;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.graphics.GraphicsSettings;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
@@ -9,7 +9,6 @@ import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.vulkan.KHRSwapchain.VK_KHR_SWAPCHAIN_EXTENSION_NAME;
 import static org.lwjgl.vulkan.VK10.*;
-import static org.lwjgl.vulkan.VK11.vkGetPhysicalDeviceFeatures2;
 
 public class VulkanLogicalDevice implements Disposable {
     private static final String[] DEVICE_EXTENSIONS = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};

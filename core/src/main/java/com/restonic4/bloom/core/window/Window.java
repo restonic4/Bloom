@@ -1,6 +1,6 @@
 package com.restonic4.bloom.core.window;
 
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.input.CursorMode;
 import com.restonic4.bloom.core.input.Input;
 import com.restonic4.bloom.core.rendering.RenderTarget;
