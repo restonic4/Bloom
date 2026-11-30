@@ -24,7 +24,7 @@ tasks.named("test", Test) {
 
 mavenPublishing {
     pom {
-        name = 'Bloom render-vulkan'
+        name = 'Bloom render:vulkan'
         description = 'Vulkan renderer backend for the Bloom game engine.'
     }
 }

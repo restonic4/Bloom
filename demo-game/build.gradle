@@ -11,9 +11,9 @@ dependencies {
     implementation platform(project(':bom'))
 
     implementation project(':core')
-    implementation project(':window-glfw')
-    implementation project(':render-opengl')
-    implementation project(':render-vulkan')
+    implementation project(':window:glfw')
+    implementation project(':render:opengl')
+    implementation project(':render:vulkan')
     implementation project(':assets')
 
     // OpenGlTest and VulkanTest still call LWJGL directly

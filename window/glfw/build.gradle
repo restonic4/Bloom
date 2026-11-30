@@ -8,12 +8,12 @@ dependencies {
 
     implementation platform("org.lwjgl:lwjgl-bom:${lwjglVersion}")
     implementation "org.lwjgl:lwjgl"
-    implementation "org.lwjgl:lwjgl-opengl"
+    implementation "org.lwjgl:lwjgl-glfw"
 }
 
 mavenPublishing {
     pom {
-        name = 'Bloom render-opengl'
-        description = 'OpenGL renderer backend for the Bloom game engine.'
+        name = 'Bloom window:glfw'
+        description = 'GLFW window and input backend for the Bloom game engine.'
     }
 }
