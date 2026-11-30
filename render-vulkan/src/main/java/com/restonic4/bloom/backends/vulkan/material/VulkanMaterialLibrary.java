@@ -8,7 +8,7 @@ import com.restonic4.bloom.backends.vulkan.descriptor.VulkanDescriptorWriter;
 import com.restonic4.bloom.backends.vulkan.device.VulkanLogicalDevice;
 import com.restonic4.bloom.backends.vulkan.image.VulkanImage;
 import com.restonic4.bloom.backends.vulkan.image.VulkanSampler;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.scene.ImageData;
 import com.restonic4.bloom.core.scene.Material;
 import com.restonic4.bloom.core.scene.Texture;

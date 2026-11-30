@@ -1,6 +1,6 @@
 package com.restonic4.bloom.backends.vulkan.memory;
 
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

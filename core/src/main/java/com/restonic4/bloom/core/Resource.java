@@ -1,5 +1,6 @@
 package com.restonic4.bloom.core;
 
+import com.restonic4.bloom.core.memory.DisposableByteBuffer;
 import org.lwjgl.system.MemoryUtil;
 
 import java.io.IOException;

@@ -1,6 +1,6 @@
 package com.restonic4.bloom.assets;
 
-import com.restonic4.bloom.core.DisposableByteBuffer;
+import com.restonic4.bloom.core.memory.DisposableByteBuffer;
 import com.restonic4.bloom.core.Resource;
 import com.restonic4.bloom.core.scene.ImageData;
 import org.lwjgl.BufferUtils;

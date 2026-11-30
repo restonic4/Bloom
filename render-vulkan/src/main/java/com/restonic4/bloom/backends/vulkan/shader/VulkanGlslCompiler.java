@@ -1,6 +1,6 @@
 package com.restonic4.bloom.backends.vulkan.shader;
 
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.graphics.ShaderSource;
 import com.restonic4.bloom.core.graphics.ShaderStage;
 

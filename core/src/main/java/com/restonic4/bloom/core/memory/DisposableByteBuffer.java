@@ -1,4 +1,4 @@
-package com.restonic4.bloom.core;
+package com.restonic4.bloom.core.memory;
 
 import org.lwjgl.system.MemoryUtil;
 

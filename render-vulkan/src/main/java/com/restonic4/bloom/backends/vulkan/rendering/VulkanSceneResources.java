@@ -10,7 +10,7 @@ import com.restonic4.bloom.backends.vulkan.material.VulkanMaterialLibrary;
 import com.restonic4.bloom.backends.vulkan.memory.VulkanDeferredDisposer;
 import com.restonic4.bloom.backends.vulkan.memory.VulkanMemoryUsage;
 import com.restonic4.bloom.backends.vulkan.sync.VulkanFrameSync;
-import com.restonic4.bloom.core.Disposable;
+import com.restonic4.bloom.core.memory.Disposable;
 import com.restonic4.bloom.core.math.FrameProfiler;
 import com.restonic4.bloom.core.scene.DrawBatch;
 import com.restonic4.bloom.core.scene.MeshData;
